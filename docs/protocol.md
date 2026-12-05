@@ -1,6 +1,6 @@
 # MRP – Protocol (Intermediate Hand-in)
 
-**Student:** Florian
+**Student:** Florian PEXIDER
 **Course:** SWEN1, Media Ratings Platform (MRP)
 **Git repository:** https://github.com/Florian-code-s/MRP-PEXIDER
 
