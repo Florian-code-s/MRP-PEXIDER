@@ -15,16 +15,32 @@ public class HttpServer
         _router = router;
     }
 
-    public async Task StartAsync()
+        public async Task StartAsync()
     {
         _listener.Start();
         Console.WriteLine($"Server listening on {string.Join(", ", _listener.Prefixes)}");
 
         while (_listener.IsListening)
         {
-            var context = await _listener.GetContextAsync();
+            HttpListenerContext context;
+            try
+            {
+                context = await _listener.GetContextAsync();
+            }
+            catch (Exception ex) when (ex is HttpListenerException or ObjectDisposedException)
+            {
+                break; // listener was stopped
+            }
             _ = Task.Run(() => HandleContext(context)); // each request on its own task
         }
+
+        Console.WriteLine("Server stopped");
+    }
+
+    public void Stop()
+    {
+        if (_listener.IsListening) _listener.Stop();
+        _listener.Close();
     }
 
     private void HandleContext(HttpListenerContext context)

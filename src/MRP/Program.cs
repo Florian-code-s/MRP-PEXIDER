@@ -21,5 +21,13 @@ router.Get("/api/health", _ => Response.Ok(new { status = "ok" }));
 new UserController(authService).RegisterRoutes(router);
 new MediaController(authService, mediaService).RegisterRoutes(router);
 
-var server = new HttpServer("http://localhost:8080/", router);
+var port = Environment.GetEnvironmentVariable("MRP_PORT") ?? "8080";
+var server = new HttpServer($"http://localhost:{port}/", router);
+
+Console.CancelKeyPress += (_, e) =>
+{
+    e.Cancel = true; // let the server shut down cleanly instead of killing the process
+    server.Stop();
+};
+
 await server.StartAsync();
