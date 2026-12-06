@@ -83,6 +83,7 @@ HTTP request -> HttpServer -> Router -> Controller -> Service -> Repository -> P
 | **Random 256-bit tokens stored in a `tokens` table** | A token is created on every login and sent as `Authorization: Bearer <token>`. The server looks the token up in the DB, so tokens are validated server-side and can be revoked. |
 | **Ownership check for media** | Only the user who created an entry may update or delete it (otherwise 403 Forbidden). |
 | **`genres` as PostgreSQL `TEXT[]`** | A media entry has several genres. An array column keeps the intermediate schema simple and maps directly to `string[]` in Npgsql. |
+| **Graceful shutdown + `MRP_PORT`** | Ctrl+C stops the listener cleanly instead of killing the process. The port can be changed with the `MRP_PORT` environment variable (default 8080). |
 
 ### Database schema
 
@@ -132,3 +133,12 @@ whole collection. Every request contains a test for the expected status code.
 | 05.12.2026 | Registration, login, token auth | 4 |
 | 05.12.2026 | Media CRUD, Postman collection, protocol | 3 |
 | **Total** | | **11** |
+
+## 9. Next steps (final hand-in)
+
+- Ratings: rate media 1-5 stars with an optional comment, edit and delete own ratings
+- Comment moderation: comments become public only after the author confirms them
+- Likes on ratings, favorites per user
+- Search, filter and sort media (title, genre, type, year, age restriction, rating)
+- User profile with statistics, rating history, recommendations, leaderboard
+- At least 20 unit tests (services with mocked repositories, router matching)
