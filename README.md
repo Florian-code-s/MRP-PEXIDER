@@ -23,4 +23,4 @@ See [docs/protocol.md](docs/protocol.md) for project structure, technical decisi
 
 ## AI usage
 
-This project was built together with Claude (AI assistant by Anthropic).
+This project was built together with locally run Qwen LLM (https://github.com/QwenLM).
