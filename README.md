@@ -20,3 +20,7 @@ Import `postman/MRP_Intermediate.postman_collection.json` into Postman and run t
 ## Documentation
 
 See [docs/protocol.md](docs/protocol.md) for project structure, technical decisions, problems and time tracking.
+
+## AI usage
+
+This project was built together with Claude (AI assistant by Anthropic).
