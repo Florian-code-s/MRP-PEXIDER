@@ -52,6 +52,12 @@ public class AuthService
             || string.IsNullOrWhiteSpace(credentials.Username)
             || string.IsNullOrWhiteSpace(credentials.Password))
             throw new HttpException(400, "Username and password are required");
-        return (credentials.Username.Trim(), credentials.Password);
+                var username = credentials.Username.Trim();
+        if (username.Length < 3 || username.Length > 50)
+            throw new HttpException(400, "Username must be between 3 and 50 characters");
+        if (credentials.Password.Length < 4)
+            throw new HttpException(400, "Password must be at least 4 characters");
+
+        return (username, credentials.Password);
     }
 }
