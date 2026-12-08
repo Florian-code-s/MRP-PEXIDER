@@ -50,6 +50,8 @@ public class MediaService
     {
         if (string.IsNullOrWhiteSpace(input.Title))
             throw new HttpException(400, "Title is required");
+        if (input.Title.Trim().Length > 255)
+            throw new HttpException(400, "Title must be at most 255 characters");
         if (string.IsNullOrWhiteSpace(input.MediaType)
             || int.TryParse(input.MediaType, out _)
             || !Enum.TryParse<MediaType>(input.MediaType, ignoreCase: true, out var mediaType))
